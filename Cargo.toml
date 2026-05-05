@@ -1,0 +1,17 @@
+[package]
+name = "start-hal-401"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+cortex-m = {version = "0.7.7", features = ["critical-section-single-core"]}
+cortex-m-rt = "0.7.5"
+defmt = "1.0.1"
+defmt-rtt = {version = "1.1.0", features = ["disable-blocking-mode"]}
+#panic-halt = "1.0.0"
+panic-probe = { version = "1.0.0", features = ["print-defmt"] }
+hal = { package = "stm32f4xx-hal", version = "0.23.0", features = [
+    "stm32f401",
+] }
+embedded-hal = "1.0.0"
+embedded-hal_02 = { package = "embedded-hal", version = "0.2.7" }

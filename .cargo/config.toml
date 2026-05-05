@@ -1,0 +1,30 @@
+[build]
+target = "thumbv7em-none-eabihf"
+
+[target.thumbv7em-none-eabihf]
+#runner = "gdb-multiarch -q -x openocd.gdb"
+runner = 'probe-rs run --chip STM32F401RC'
+rustflags = [
+    # simple linker for embedded systems
+    #"-C",
+    #"linker=flip-link",
+    # use memory.x
+    "-C",
+    "link-arg=-Tlink.x",
+    # use defmt.x
+    "-C",
+    "link-arg=-Tdefmt.x",
+    # simpler smaller binary ?
+    "-C",
+    "link-arg=--nmagic",
+]
+
+
+# [source.crates-io]
+# replace-with = 'ustc'
+
+# [source.ustc]
+# registry = "sparse+https://mirrors.ustc.edu.cn/crates.io-index/"
+
+# [registries.ustc]
+# index = "sparse+https://mirrors.ustc.edu.cn/crates.io-index/"

@@ -1,0 +1,70 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            //
+            "type": "probe-rs-debug",
+            "request": "launch",
+            "name": "probe-rs Launch minimal",
+            "cwd": "${workspaceFolder}",
+            "connectUnderReset": false,
+            "chip": "STM32F401RC",
+            "flashingConfig": {
+                "flashingEnabled": false,
+                "haltAfterReset": true
+            },
+            "coreConfigs": [
+                {
+                    //"coreIndex": 0,
+                    "programBinary": "./target/thumbv7em-none-eabihf/debug/${workspaceFolderBasename}"
+                }
+            ]
+        },
+        {
+            "preLaunchTask": "${defaultBuildTask}",
+            "type": "probe-rs-debug",
+            "request": "launch",
+            "name": "probe_rs Executable Test minimal",
+            "flashingConfig": {
+              "flashingEnabled": false,
+            },
+            //!MODIFY
+            "chip": "STM32F401RC",
+            "coreConfigs": [
+              {
+                //!MODIFY
+                "programBinary": "target/thumbv7em-none-eabihf/debug/fromscratch"
+              }
+            ]
+          },
+      {
+        "type": "probe-rs-debug",
+        "request": "attach",
+        "name": "probe_rs Executable launch example",
+        "cwd": "${workspaceFolder}",
+        //!MODIFY (or remove)
+        "speed": 24000,
+        //!MODIFY
+        "chip": "STM32F401RC",
+        //!MODIFY (or remove)
+        "probe": "VID:PID:<Serial>",
+        "coreConfigs": [
+          {
+            "coreIndex": 0,
+            //!MODIFY
+            "programBinary": "Relative or fully qualified path to your programBinary",
+            //!MODIFY
+            "svdFile": "Relative or fully qualified path to the CMSIS-SVD file for your target core"
+          }
+        ],
+        "env": {
+          //!MODIFY (or remove)
+          // If you set this variable, check the VSCode console log window for the location of the log file.
+          "RUST_LOG": "info"
+        },
+        // Info, Debug
+        "consoleLogLevel": "Console"
+      }
+    ]
+  }
+

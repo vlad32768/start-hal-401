@@ -19,6 +19,8 @@ rustflags = [
     "link-arg=--nmagic",
 ]
 
+[env]
+DEFMT_LOG = "info"
 
 # [source.crates-io]
 # replace-with = 'ustc'
